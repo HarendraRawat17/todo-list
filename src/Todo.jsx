@@ -67,7 +67,7 @@ function Todo() {
   
 
   return (
-    <div className="bg-purple-800 border border-gray-200 w-80  m-4 rounded-xl p-3">
+    <div className="bg-purple-800 border border-gray-200 w-85 h-110 m-auto mt-20 rounded-xl overflow-y-scroll p-3">
       <div className="flex items-center gap-2">
         <input
         //ref = {input}
@@ -75,7 +75,7 @@ function Todo() {
         onKeyDown={add}
         onChange={(e)=> setactivity(e.target.value)}
 
-         className="bg-white border border-gray-500 w-full text-center rounded p-1.5" type="text" placeholder="Enter Task..."/>
+         className="bg-white border border-gray-500 w-full text-center rounded p-1.5" type="text" placeholder="Add Task.."/>
         
         {visible ? ( 
         <button
@@ -126,109 +126,99 @@ export default Todo;
 
 
 
+
+
+
 // function Todo() {
-//   //const values = useRef();
-//   const [todo , setTodo] = useState([]);
-//   const [visible, setVisible] = useState("");
-//   const [activity, setactivity] = useState(false);
-//   const [index, setEditIndex] = useState(null);
+
+//   const [todo, setTodo] = useState([])
+//   const [activity, setactivity] = useState('');
+//   const [visible, setVisible] = useState(false);
+//   const [index, setIndex ] = useState(null)
 
 
-
-//   const addTask = ()=>{
-//     if(!visible) return ;
-//   //  let newTask = values.current.value;
-//     // console.log(newTask)
-//     const updatedTodo = [...todo, visible];
+//   function addTask () {
+//     if(!activity) return
+//     const updatedTodo = [...todo, activity];
 //     setTodo(updatedTodo)
-//     // console.log(todo)
-//     setVisible('')
+//     // console.log(updatedTodo)
+//     setactivity('')
 //   }
 
-
-
-//   const removeTask = (index)=> {
-//     const newtask = todo.filter((ele, i)=> i!= index);
-//     setTodo(newtask);
+//   function editTask(i) {
+//     setVisible(true);
+//     // console.log(todo[i]);
+    
+//     setactivity(todo[i]);
+//     setIndex(i)
 //   }
 
-
-
-//   const editTask = (i)=>{
-//     setactivity(true);
-//     setVisible(todo[i])
-//     console.log(todo[i]);
-//      setEditIndex(i);
+//   const saveTask = ()=>{
+//     const saveTasks = [...todo]
+//     saveTasks[index] = activity;
+//     setTodo(saveTasks);
+//     setVisible(false);
+//     setactivity('')
 //   }
 
-
-
-//   const saveTask= ()=> {
-//     const editTasks = [...todo];
-//     editTasks[index] = visible;
-//     setTodo(editTasks);
-//     setactivity(false);
-//     setVisible("")
+//   function delTodo (index) {
+//   const newTask =   todo.filter((ele, i) => i!== index  );
+//   setTodo(newTask);
 //   }
 
-
-// //   const saveTask = () => {
-// //   // Use map to create a new array with the updated task
-// //   const updatedTodo = todo.map((task, i) => 
-// //     i === editIndex ? visible : task
-// //   );
-
-// //   setTodo(updatedTodo);
-// //   setactivity(false); // Switch back to 'Add' mode
-// //   setVisible("");     // Clear the input
-// //   setEditIndex(null); // Reset the index
-// // };
-
-
-
-
- 
-//   return (
-//     <div className="bg-red-300 m-5 rounded-xl w-80 p-2">
-//       <div className="flex gap-1.5">
+//   return(
+//     <div className="bg-gray-300 h-85 w-80 m-5 rounded overflow-y-scroll p-2">
+//       <div className="flex gap-2 mb-3">
 //         <input
-//         //ref = {values}
-//         value = {visible}
-//         onChange={(e)=> setVisible(e.target.value)}
-//         className="w-full bg-gray-400 text-center rounded p-1.5"
-//          type="text" placeholder="enter Task..."/>
-        
-//         {activity? (
-//           <button 
-//         onClick={saveTask}
-//         className="bg-green-700 rounded text-white px-2 py-1"
-//         >Save</button>
-//         ): (
-//           <button 
-//         onClick={addTask}
-//         className="bg-pink-700 rounded text-white px-2 py-1"
-//         >ADD</button>
-//         )
-//         }
-        
+//         value={activity}
+//         onChange={(e)=> setactivity(e.target.value)}
+//         className="border rounded text-center w-full p-1.5"
+//          type="text" placeholder="Enter task..."/>
+         
+//          {
+//           visible?
+//           (<button
+//          onClick={saveTask}
+//          className="rounded bg-green-600 border px-2 cursor-pointer"
+//          >Save</button>)
+//          :
+//          (<button
+//          onClick={addTask}
+//          className="rounded border px-2 cursor-pointer"
+//          >ADD</button>)
+//          }
 //       </div>
 
 //       {todo.map((task, i)=> {
-//         return (
+//         return ( 
 //           <div
-//           className="flex justify-between mt-2"
-//            key={i}>
-//             {i + 1}. {task}
-//             <div className="flex">
-//               <Edit 
-//               onClick={()=> editTask(i)}/>
-//               <DeleteIcon 
-//               onClick={()=> removeTask(i)}/>
-//             </div>
+//           className="flex justify-between items-center"
+//            > <div className="flex items-center gap-2 "><input
+//             type="checkbox" /> {task}</div>
+
+//           <div className="flex gap-2 mb-1">
+//             <button 
+//             onClick={()=> editTask(i)}
+//             className="text-green-600 border rounded px-1 cursor-pointer"
+//             >Edi</button>
+
+//            {
+//             visible ? 
+//             ( <button 
+           
+//             className="text-gray-500 cursor-pointer"
+//             >Del</button>) 
+//             :
+//             ( <button 
+//             onClick={()=> delTodo(i)}
+//             className="text-red-600 cursor-pointer"
+//             >Del</button>)
+//            }
+//           </div>
 //           </div>
 //         )
 //       })}
-      
+
 //     </div>
 //   )
 // }
