@@ -10,9 +10,17 @@ function Todo() {
   const [newIndex, setIndex] = useState(null);
   
 
+
+
+   if (activity.length >= 29) alert("max characters reached!") ;
+
  const addTask = ()=>{
 
   if(!activity) return
+  if (activity.length >= 29) {alert("Remove some characters!") //to prevent Overflow
+    return}
+    else{addTask}
+  
  // let newTask = input.current.value;
   const updatedTodo = [...todo,activity /*newTask*/];
   setTodo(updatedTodo);
@@ -46,6 +54,11 @@ function Todo() {
  const saveTask = ()=> {
   const editedTask = [...todo];
   if(!activity) return
+
+   if (activity.length >= 29) {alert("Remove some characters!") //to prevent Overflow
+    return}
+    else{saveTask}
+
   editedTask[newIndex] = activity;
   setTodo(editedTask);
   setVisible(false);
@@ -67,7 +80,12 @@ function Todo() {
   
 
   return (
-    <div className="bg-purple-800 border border-gray-200 w-85 h-110 m-auto mt-20 rounded-xl overflow-y-scroll p-3">
+    <div className="bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 
+      w-90 h-120 mx-auto mt-20 rounded-2xl 
+      shadow-2xl border border-white/10 p-4 pt-2 overflow-y-auto">
+        <h1 className="text-2xl font-bold text-white text-center mb-3 flex gap-14">
+        <span>📝</span> My Todo List
+       </h1>
       <div className="flex items-center gap-2">
         <input
         //ref = {input}
@@ -75,7 +93,7 @@ function Todo() {
         onKeyDown={add}
         onChange={(e)=> setactivity(e.target.value)}
 
-         className="bg-white border border-gray-500 w-full text-center rounded p-1.5" type="text" placeholder="Add Task.."/>
+         className="bg-white border border-gray-500 w-full text-center rounded p-1.5  focus:outline-none focus:ring-2 focus:ring-white" type="text" placeholder="Add Task.."/>
         
         {visible ? ( 
         <button
@@ -87,14 +105,19 @@ function Todo() {
         onClick={addTask}
         className="bg-black text-white p-1.5 px-2.5 rounded active:scale-90 hover:bg-gray-900 cursor-pointer">Add</button>)}
       </div>
+      
+      {todo.length === 0 && (
+        <p className="text-center text-gray-400 text-sm mt-10">No tasks yet... ✨</ p>
+      )}
 
       {todo.map((task, i)=> {
         return (
-          <div className=" font-semibold bg-linear-to-r from-pink-600 to-gray-800 shadow-sm border border-gray-100 rounded mt-1.5 p-2 flex justify-between"
+          <div className=" font-semibold bg-linear-to-r from-pink-600 to-gray-800 shadow-sm border border-gray-100 rounded mt-1.5 p-2 flex items-center justify-between"
            key={i}
            > 
            <div>
             {''}
+            {/* <input type="checkbox" className="mr-1 size-3"/> */}
            {i +1}.{task} 
            </div>
         
